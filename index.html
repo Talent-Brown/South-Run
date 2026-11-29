@@ -305,11 +305,11 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <button onclick="advanceDemoStatus()" id="btn-demo-advance" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline bg-indigo-50 dark:bg-indigo-500/15 px-3 py-2 rounded-lg transition">
                                 <i class="fa-solid fa-forward-step mr-1"></i> Simulate Next Step
-                            </button>
-                            <button onclick="reportErrandIssue('customer')" class="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 hover:bg-amber-100 dark:hover:bg-amber-500/25 px-3 py-2 rounded-lg transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-triangle-exclamation"></i> Report Issue
-                            </button>
-                        </div>
+                    <!-- Live Order Controls & Report Issue Shortcut -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="reportErrandIssue('customer')" class="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 hover:bg-amber-100 dark:hover:bg-amber-500/25 px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Report Issue
+                        </button>
                         <button onclick="cancelOrResetCustomerErrand()" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-3 py-2 rounded-lg">
                             Cancel / New Errand
                         </button>
@@ -724,7 +724,7 @@
             <!-- Full Identity & KYC Verification Form Card -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
                 <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                    <div class="grid grid-cols-2 gap-1.5 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl flex-1 max-w-md">
+                    <div class="grid grid-cols-2 gap-1.5 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl w-full max-w-md">
                         <button type="button" id="kyc-tab-customer" onclick="switchKycTab('customer')" class="py-2 px-3 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-bag-shopping text-emerald-600 dark:text-emerald-400"></i>
                             <span>Customer Profile</span>
@@ -734,10 +734,6 @@
                             <span>Runner KYC</span>
                         </button>
                     </div>
-
-                    <button type="button" onclick="fillDemoKycData()" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 text-xs font-bold shrink-0 transition">
-                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Demo Fill (Passport)
-                    </button>
                 </div>
 
                 <form id="kyc-verification-form" onsubmit="submitKycVerification(event)" class="p-5 space-y-4">
@@ -957,10 +953,12 @@
 
     </main>
 
-    <!-- Hidden PayFast Sandbox/Live Integration Form -->
-    <form id="payfast-form" action="https://sandbox.payfast.co.za/eng/process" method="POST" class="hidden">
+    <!-- PayFast Live Integration Form (Replace merchant_id & merchant_key with your live PayFast credentials) -->
+    <form id="payfast-form" action="https://www.payfast.co.za/eng/process" method="POST" class="hidden">
         <input type="hidden" name="merchant_id" value="10000100">
         <input type="hidden" name="merchant_key" value="46f0cd694581a">
+        <input type="hidden" name="return_url" id="pf-return-url" value="">
+        <input type="hidden" name="cancel_url" id="pf-cancel-url" value="">
         <input type="hidden" name="item_name" id="pf-item-name" value="SouthRun Errand">
         <input type="hidden" name="amount" id="pf-amount" value="55.00">
     </form>
@@ -1281,151 +1279,57 @@
             customerErrand: null,
             customerStepIndex: 0,
 
-            runnerWallet: 340,
-            runnerCompleted: 6,
+            runnerWallet: 0,
+            runnerCompleted: 0,
             runnerTransport: 'Bicycle',
             runnerActiveJob: null,
             runnerJobStage: 0,
 
-            // Seeded realistic jobs across South African cities with varied distances
-            availableJobs: [
-                {
-                    id: 'JOB-101',
-                    title: 'Pick n Pay Steeledale Grocery Run',
-                    category: 'Grocery / Spaza Pickup',
-                    province: 'Gauteng',
-                    city: 'Johannesburg',
-                    suburb: 'South Hills',
-                    pickup: 'Pick n Pay Hyper, Steeledale',
-                    dropoff: 'Swinburne Rd, South Hills',
-                    distanceKm: 1.8,
-                    urgency: 'Express',
-                    payout: 75,
-                    notes: 'Pick up pre-paid Click & Collect order #4829 and drop at main gate.',
-                    postedAgo: '2 mins ago'
-                },
-                {
-                    id: 'JOB-102',
-                    title: 'Hold Spot at South Hills Clinic Queue',
-                    category: 'Queue Standing',
-                    province: 'Gauteng',
-                    city: 'Johannesburg',
-                    suburb: 'South Hills',
-                    pickup: 'South Hills Local Clinic, Geneva Rd',
-                    dropoff: 'On-site handover',
-                    distanceKm: 0.6,
-                    urgency: 'Standard',
-                    payout: 90,
-                    notes: 'Stand in morning file queue for 1 hour until I arrive at 10:15.',
-                    postedAgo: '5 mins ago'
-                },
-                {
-                    id: 'JOB-103',
-                    title: '20L Purified Water Refill Delivery',
-                    category: 'Water / Gas Run',
-                    province: 'Gauteng',
-                    city: 'Johannesburg',
-                    suburb: 'Rewlatch',
-                    pickup: 'Oasis Water, Rosettenville Junction',
-                    dropoff: '32 Rewlatch Rd, Rewlatch',
-                    distanceKm: 4.5,
-                    urgency: 'Express',
-                    payout: 70,
-                    notes: 'Swap empty 20L bottle at my gate and bring full refill back.',
-                    postedAgo: '8 mins ago'
-                },
-                {
-                    id: 'JOB-104',
-                    title: 'Urgent Pharmacy & Document Run to Sandton',
-                    category: 'Parcel / Docs',
-                    province: 'Gauteng',
-                    city: 'Johannesburg',
-                    suburb: 'Sandton',
-                    pickup: 'Linmeyer / South Hills',
-                    dropoff: 'Rivonia Rd, Sandton Central',
-                    distanceKm: 18.5,
-                    urgency: 'Express',
-                    payout: 165,
-                    notes: 'Signed legal contract envelope needed before 16:00.',
-                    postedAgo: '11 mins ago'
-                },
-                {
-                    id: 'JOB-105',
-                    title: 'Bulk Gas Cylinder Exchange (Cross-Metro)',
-                    category: 'Water / Gas Run',
-                    province: 'Gauteng',
-                    city: 'Johannesburg',
-                    suburb: 'Midrand',
-                    pickup: 'Alberton / South Hills Depot',
-                    dropoff: 'Waterfall Estate, Midrand',
-                    distanceKm: 32.0,
-                    urgency: 'Standard',
-                    payout: 240,
-                    notes: '19kg LPG cylinder swap — requires Car/Bakkie boot space.',
-                    postedAgo: '15 mins ago'
-                },
-                {
-                    id: 'JOB-201',
-                    title: 'Sea Point Promenade Pharmacy Run',
-                    category: 'Pharmacy Run',
-                    province: 'Western Cape',
-                    city: 'Cape Town',
-                    suburb: 'Sea Point',
-                    pickup: 'Clicks Regent Rd, Sea Point',
-                    dropoff: 'Beach Rd, Green Point',
-                    distanceKm: 2.1,
-                    urgency: 'Standard',
-                    payout: 60,
-                    notes: 'Collect prescription and drop with building concierge.',
-                    postedAgo: '4 mins ago'
-                },
-                {
-                    id: 'JOB-202',
-                    title: 'Claremont to Bellville Parcel Express',
-                    category: 'Parcel / Docs',
-                    province: 'Western Cape',
-                    city: 'Cape Town',
-                    suburb: 'Bellville',
-                    pickup: 'Cavendish Square, Claremont',
-                    dropoff: 'Voortrekker Rd, Bellville',
-                    distanceKm: 19.0,
-                    urgency: 'Express',
-                    payout: 155,
-                    notes: 'Boutique clothing parcel handover.',
-                    postedAgo: '9 mins ago'
-                },
-                {
-                    id: 'JOB-301',
-                    title: 'Umhlanga Gateway Grocery Drop',
-                    category: 'Grocery / Spaza Pickup',
-                    province: 'KwaZulu-Natal',
-                    city: 'Durban (eThekwini)',
-                    suburb: 'Umhlanga',
-                    pickup: 'Woolworths Food, Gateway',
-                    dropoff: 'Lagoon Dr, Umhlanga Rocks',
-                    distanceKm: 2.4,
-                    urgency: 'Express',
-                    payout: 65,
-                    notes: 'Chilled grocery bag drop at reception.',
-                    postedAgo: '3 mins ago'
-                },
-                {
-                    id: 'JOB-401',
-                    title: 'Hatfield Home Affairs Queue Spotter',
-                    category: 'Queue Standing',
-                    province: 'Gauteng',
-                    city: 'Pretoria / Tshwane',
-                    suburb: 'Hatfield',
-                    pickup: 'Burnett St, Hatfield',
-                    dropoff: 'On-site handover',
-                    distanceKm: 1.1,
-                    urgency: 'Standard',
-                    payout: 95,
-                    notes: 'Hold queue ticket until 09:30.',
-                    postedAgo: '6 mins ago'
-                }
-            ]
+            // Live posted errands queue (persisted in localStorage)
+            availableJobs: []
         };
+
+        const STORAGE_KEY = 'southrun_live_state_v1';
+
+        function saveAppState() {
+            try {
+                const payload = {
+                    userProfile: state.userProfile,
+                    complaints: state.complaints,
+                    customerErrand: state.customerErrand,
+                    customerStepIndex: state.customerStepIndex,
+                    runnerWallet: state.runnerWallet,
+                    runnerCompleted: state.runnerCompleted,
+                    runnerTransport: state.runnerTransport,
+                    runnerActiveJob: state.runnerActiveJob,
+                    runnerJobStage: state.runnerJobStage,
+                    availableJobs: state.availableJobs
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+        }
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved.userProfile) state.userProfile = { ...state.userProfile, ...saved.userProfile };
+                if (Array.isArray(saved.complaints)) state.complaints = saved.complaints;
+                if (saved.customerErrand) state.customerErrand = saved.customerErrand;
+                if (typeof saved.customerStepIndex === 'number') state.customerStepIndex = saved.customerStepIndex;
+                if (typeof saved.runnerWallet === 'number') state.runnerWallet = saved.runnerWallet;
+                if (typeof saved.runnerCompleted === 'number') state.runnerCompleted = saved.runnerCompleted;
+                if (saved.runnerTransport) state.runnerTransport = saved.runnerTransport;
+                if (saved.runnerActiveJob) state.runnerActiveJob = saved.runnerActiveJob;
+                if (typeof saved.runnerJobStage === 'number') state.runnerJobStage = saved.runnerJobStage;
+                if (Array.isArray(saved.availableJobs)) state.availableJobs = saved.availableJobs;
+            } catch (e) {
+                // Ignore malformed state
+            }
+        }
 
         // =========================================================================
         // 4. THEME TOGGLE (LIGHT / DARK MODE)
@@ -1839,27 +1743,6 @@
             reader.readAsDataURL(file);
         }
 
-        function fillDemoKycData() {
-            document.getElementById('kyc-fullname').value = 'Tatenda Moyo';
-            document.getElementById('kyc-phone').value = '078 412 9084';
-            document.getElementById('kyc-city').value = state.selectedCity;
-            populateKycSuburbs();
-            if (state.selectedSuburb !== 'Custom Area') {
-                document.getElementById('kyc-suburb').value = state.selectedSuburb;
-            }
-            document.getElementById('kyc-doc-type').value = 'Foreign Passport';
-            updateDocPlaceholder();
-            document.getElementById('kyc-doc-number').value = 'FN892410';
-            document.getElementById('kyc-id-file-label').textContent = '✓ Attached: passport_biodata_verified.jpg';
-
-            if (state.kycTab === 'runner') {
-                document.getElementById('kyc-selfie-file-label').textContent = '✓ Attached: runner_live_selfie.jpg';
-                document.getElementById('kyc-runner-transport').value = 'Bicycle';
-                document.getElementById('kyc-emergency-contact').value = 'Rudo Moyo - 082 555 0192';
-            }
-            showToast('Sample Foreign Passport KYC details filled!', 'info');
-        }
-
         function submitKycVerification(e) {
             e.preventDefault();
 
@@ -1896,6 +1779,7 @@
             }
 
             updateVerificationBadgesUI();
+            saveAppState();
 
             const pending = state.pendingActionAfterKyc;
             state.pendingActionAfterKyc = null;
@@ -2064,8 +1948,8 @@
                 options.push(`<option value="${state.runnerActiveJob.id} — ${state.runnerActiveJob.title} (R${state.runnerActiveJob.payout})">[Active Runner Job] ${state.runnerActiveJob.id} — ${state.runnerActiveJob.title} (R${state.runnerActiveJob.payout})</option>`);
             }
 
-            // Include recent/nearby jobs so user can always test reporting even without an active errand
-            state.availableJobs.slice(0, 5).forEach(j => {
+            // Include any open local jobs
+            state.availableJobs.slice(0, 10).forEach(j => {
                 options.push(`<option value="${j.id} — ${j.title} (${j.suburb}, R${j.payout})">${j.id} — ${j.title} (${j.suburb}, R${j.payout})</option>`);
             });
             options.push(`<option value="GENERAL — Account / Payment / App Issue">General Account, Payment, or App Issue</option>`);
@@ -2148,16 +2032,9 @@
             renderComplaintChips();
             renderComplaintTicketsList();
             updateComplaintCountBadges();
+            saveAppState();
 
             showToast(`Complaint ${ticketId} submitted! Support is reviewing it.`);
-        }
-
-        function resolveDemoTicket(ticketId) {
-            const ticket = state.complaints.find(t => t.id === ticketId);
-            if (!ticket) return;
-            ticket.status = 'Resolved';
-            renderComplaintTicketsList();
-            showToast(`Ticket ${ticketId} marked as Resolved!`);
         }
 
         function updateComplaintCountBadges() {
@@ -2221,11 +2098,7 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
                         <span>Requested: <strong class="text-slate-700 dark:text-slate-200">${t.resolution}</strong>${t.photoName ? ` • 📎 ${t.photoName}` : ''}</span>
-                        ${t.status !== 'Resolved' ? `
-                            <button onclick="resolveDemoTicket('${t.id}')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
-                                Simulate Resolution
-                            </button>
-                        ` : ''}
+                        <span class="font-semibold text-slate-400">Assigned to SouthRun Support</span>
                     </div>
                 </div>
             `).join('');
@@ -2390,6 +2263,9 @@
                 ? 'PayFast (Card / Instant EFT)'
                 : (voucherPin ? `1Voucher/OTT (PIN ••••${voucherPin.slice(-4)})` : 'Cash on Delivery');
 
+            const currentPageUrl = window.location.href.split('?')[0];
+            document.getElementById('pf-return-url').value = `${currentPageUrl}?payment=success`;
+            document.getElementById('pf-cancel-url').value = `${currentPageUrl}?payment=cancelled`;
             document.getElementById('pf-item-name').value = `${errandTitle} (${state.selectedSuburb}, ${state.selectedCity})`;
             document.getElementById('pf-amount').value = offer.toFixed(2);
 
@@ -2414,8 +2290,9 @@
             state.customerErrand = newErrand;
             state.customerStepIndex = 0;
             state.availableJobs.unshift(newErrand);
+            saveAppState();
 
-            // Sync runner city filter so user can immediately see their posted errand in Runner Mode
+            // Sync runner city filter
             state.runnerFilterCity = state.selectedCity;
             document.getElementById('runner-city-filter').value = state.selectedCity;
 
@@ -2436,22 +2313,28 @@
                 assignedMeta.innerHTML = `<i class="fa-solid fa-car-side text-emerald-600 dark:text-emerald-400 mr-1"></i> Car / Bakkie Runner (Max 50 km) • ${km.toFixed(1)} km trip`;
             }
 
+            if (state.paymentMethod === 'payfast') {
+                showToast('Redirecting securely to PayFast checkout...');
+                setTimeout(() => {
+                    document.getElementById('payfast-form').submit();
+                }, 900);
+                return;
+            }
+
+            restoreActiveCustomerTrackerUI();
+            showToast(`Errand broadcasted in ${state.selectedSuburb}, ${state.selectedCity}!`);
+        }
+
+        function restoreActiveCustomerTrackerUI() {
+            const errand = state.customerErrand;
+            if (!errand) return;
+
             document.getElementById('customer-request-builder').classList.add('hidden');
             document.getElementById('customer-active-tracker').classList.remove('hidden');
-            document.getElementById('tracker-title').textContent = `${newErrand.title} (${state.selectedSuburb})`;
-            document.getElementById('tracker-price').textContent = `R${newErrand.payout}`;
-            document.getElementById('tracker-payment-tag').textContent = `${paymentLabel} • ${km.toFixed(1)} km (${primaryRecommended}+)`;
-
+            document.getElementById('tracker-title').textContent = `${errand.title} (${errand.suburb})`;
+            document.getElementById('tracker-price').textContent = `R${errand.payout}`;
+            document.getElementById('tracker-payment-tag').textContent = `${errand.paymentLabel} • ${errand.distanceKm.toFixed(1)} km`;
             updateCustomerTrackerUI();
-            showToast(`Errand broadcasted in ${state.selectedSuburb}, ${state.selectedCity}!`);
-
-            setTimeout(() => {
-                if (state.customerErrand && state.customerStepIndex === 0) {
-                    state.customerStepIndex = 1;
-                    updateCustomerTrackerUI();
-                    showToast(`Thabo M. (${primaryRecommended} Runner) accepted your errand!`);
-                }
-            }, 2500);
         }
 
         function updateCustomerTrackerUI() {
@@ -2476,19 +2359,20 @@
                 }
             }
 
+            const activeSuburb = state.customerErrand?.suburb || state.selectedSuburb;
             if (idx === 0) {
                 badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> Searching Nearby Runners`;
-                eta.textContent = `Pinging runners within range in ${state.selectedSuburb}...`;
+                eta.textContent = `Pinging verified runners in ${activeSuburb}...`;
                 runnerPin.style.left = '24%';
                 runnerPin.style.top = '32%';
             } else if (idx === 1) {
                 badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Runner Heading to Pickup`;
-                eta.textContent = 'ETA to pickup: 4 mins';
+                eta.textContent = 'Runner accepted • Heading to pickup';
                 runnerPin.style.left = '48%';
                 runnerPin.style.top = '48%';
             } else if (idx === 2) {
                 badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span> Errand In Progress`;
-                eta.textContent = 'En route to drop-off • 3 mins away';
+                eta.textContent = 'En route to drop-off';
                 runnerPin.style.left = '64%';
                 runnerPin.style.top = '60%';
             } else if (idx === 3) {
@@ -2499,22 +2383,10 @@
             }
         }
 
-        function advanceDemoStatus() {
-            if (!state.customerErrand) return;
-            if (state.customerStepIndex < 3) {
-                state.customerStepIndex++;
-                updateCustomerTrackerUI();
-                if (state.customerStepIndex === 3) {
-                    showToast('Errand marked Completed! Thank you for using SouthRun.');
-                }
-            } else {
-                showToast('Errand is already completed!', 'info');
-            }
-        }
-
         function cancelOrResetCustomerErrand() {
             state.customerErrand = null;
             state.customerStepIndex = 0;
+            saveAppState();
             document.getElementById('customer-active-tracker').classList.add('hidden');
             document.getElementById('customer-request-builder').classList.remove('hidden');
             document.getElementById('customer-chat-box').classList.add('hidden');
@@ -2584,55 +2456,7 @@
             subtext.textContent = `Active transport: ${currentRule.label} (Max realistic radius: ${maxAllowedKm.toFixed(1)} km)`;
 
             // Filter jobs by selected city
-            let cityJobs = state.availableJobs.filter(j => j.city === cityFilter);
-
-            // If user picked a city with no pre-seeded jobs yet, dynamically generate 2 local jobs for that city so every SA city feels alive
-            if (cityJobs.length === 0) {
-                let foundProv = "Gauteng";
-                let sampleSuburbs = ["Central", "North"];
-                for (const [p, pData] of Object.entries(SA_LOCATIONS)) {
-                    if (pData.cities[cityFilter]) {
-                        foundProv = p;
-                        sampleSuburbs = pData.cities[cityFilter].suburbs;
-                        break;
-                    }
-                }
-                const s1 = sampleSuburbs[0] || "Central";
-                const s2 = sampleSuburbs[Math.min(2, sampleSuburbs.length - 1)] || "East";
-                cityJobs = [
-                    {
-                        id: 'JOB-DYN-1',
-                        title: `${s1} Local Grocery & Spaza Pickup`,
-                        category: 'Grocery / Spaza Pickup',
-                        province: foundProv,
-                        city: cityFilter,
-                        suburb: s1,
-                        pickup: `${s1} Shopping Centre`,
-                        dropoff: `Main Rd, ${s1}`,
-                        distanceKm: 1.6,
-                        urgency: 'Standard',
-                        payout: 60,
-                        notes: `Quick local grocery pickup within ${s1}.`,
-                        postedAgo: '4 mins ago'
-                    },
-                    {
-                        id: 'JOB-DYN-2',
-                        title: `Cross-Suburb Parcel (${s1} to ${s2})`,
-                        category: 'Parcel / Docs',
-                        province: foundProv,
-                        city: cityFilter,
-                        suburb: s2,
-                        pickup: `${s1} Hub`,
-                        dropoff: `${s2} Residential`,
-                        distanceKm: 11.5,
-                        urgency: 'Express',
-                        payout: 125,
-                        notes: `Requires Motorbike or Car due to ${cityFilter} cross-suburb distance.`,
-                        postedAgo: '9 mins ago'
-                    }
-                ];
-                state.availableJobs.push(...cityJobs);
-            }
+            const cityJobs = state.availableJobs.filter(j => j.city === cityFilter);
 
             const visibleJobs = showOutOfRange
                 ? cityJobs
@@ -2645,8 +2469,8 @@
                 feed.innerHTML = `
                     <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800">
                         <i class="fa-solid fa-route text-3xl text-slate-300 dark:text-slate-600 mb-2"></i>
-                        <p class="font-bold text-slate-700 dark:text-slate-200 text-sm">No errands within ${maxAllowedKm} km for ${currentRule.label}</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Switch to Bicycle, Motorbike, or Car above to unlock wider-radius errands in ${cityFilter}.</p>
+                        <p class="font-bold text-slate-700 dark:text-slate-200 text-sm">No active errands in ${cityFilter} right now</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">New errands posted by customers within ${maxAllowedKm} km (${currentRule.label}) will appear here automatically.</p>
                     </div>
                 `;
                 return;
@@ -2742,6 +2566,7 @@
 
             updateRunnerStepButton();
             renderRunnerJobFeed();
+            saveAppState();
             showToast(`Accepted ${acceptedJob.title}! Head to pickup.`);
         }
 
@@ -2762,6 +2587,7 @@
             if (state.runnerJobStage < 2) {
                 state.runnerJobStage++;
                 updateRunnerStepButton();
+                saveAppState();
                 showToast(state.runnerJobStage === 1 ? 'Marked arrived at pickup!' : 'Task completed! Collect your cash/EFT.');
             } else {
                 const earned = state.runnerActiveJob.payout;
@@ -2773,6 +2599,7 @@
 
                 state.runnerActiveJob = null;
                 state.runnerJobStage = 0;
+                saveAppState();
                 document.getElementById('runner-active-job-panel').classList.add('hidden');
                 showToast(`R${earned} added to your Runner Wallet!`);
             }
@@ -2780,13 +2607,46 @@
 
         // Initialize application on load
         window.onload = function() {
+            loadAppState();
             updateThemeIcon();
             initLocationSelectors();
+            updateVerificationBadgesUI();
             updateDistanceUI(1.8);
+
+            // Sync runner UI with persisted wallet/transport
+            document.getElementById('runner-transport-select').value = state.runnerTransport;
+            document.getElementById('runner-wallet-balance').textContent = `R${state.runnerWallet}`;
+            document.getElementById('runner-completed-count').textContent = state.runnerCompleted;
             updateRunnerTransport(true);
+
+            // Handle return from PayFast checkout
+            const params = new URLSearchParams(window.location.search);
+            const paymentStatus = params.get('payment');
+            if (paymentStatus === 'success' && state.customerErrand) {
+                showToast('PayFast payment confirmed! Broadcasting your errand to nearby runners.');
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } else if (paymentStatus === 'cancelled') {
+                showToast('PayFast payment was cancelled. You can retry or switch to Voucher/Cash.', 'info');
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            if (state.customerErrand) {
+                restoreActiveCustomerTrackerUI();
+            }
+
+            if (state.runnerActiveJob) {
+                document.getElementById('runner-active-job-panel').classList.remove('hidden');
+                document.getElementById('runner-job-payout').textContent = `R${state.runnerActiveJob.payout}`;
+                document.getElementById('runner-job-title').textContent = `${state.runnerActiveJob.title} (${state.runnerActiveJob.distanceKm.toFixed(1)} km)`;
+                document.getElementById('runner-job-route').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${state.runnerActiveJob.pickup} → ${state.runnerActiveJob.dropoff}`;
+                document.getElementById('runner-job-notes').textContent = `"${state.runnerActiveJob.notes}"`;
+                updateRunnerStepButton();
+            }
+
             populateComplaintErrandDropdown();
             renderComplaintChips();
             renderComplaintTicketsList();
+            updateComplaintCountBadges();
         };
     </script>
 </body>
