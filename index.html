@@ -264,7 +264,7 @@
                         </p>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Pickup Input with Autocomplete -->
+                            <!-- Pickup Input with Autocomplete & Multi-Entrance Helper -->
                             <div class="relative">
                                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     <i class="fa-solid fa-store text-emerald-600 mr-1"></i>Pickup / Store Location
@@ -273,10 +273,17 @@
                                     oninput="onLocationInput('pickup')" onfocus="onLocationInput('pickup')"
                                     placeholder="Type store, mall, or street..."
                                     class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                <div id="suggestions-pickup" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+                                <div id="suggestions-pickup" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+                                <!-- Multi-entrance helper for Pickup -->
+                                <div id="entrance-picker-pickup" class="hidden mt-2 p-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 space-y-1.5">
+                                    <p class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+                                        <i class="fa-solid fa-door-open mr-1"></i>Multiple entrances detected — pick one for direct runner access:
+                                    </p>
+                                    <div id="entrance-options-pickup" class="flex flex-wrap gap-1.5"></div>
+                                </div>
                             </div>
 
-                            <!-- Drop-off Input with Autocomplete -->
+                            <!-- Drop-off Input with Autocomplete & Multi-Entrance Helper -->
                             <div class="relative">
                                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>Drop-off Address
@@ -285,7 +292,14 @@
                                     oninput="onLocationInput('dropoff')" onfocus="onLocationInput('dropoff')"
                                     placeholder="Type home, office, or street..."
                                     class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                <div id="suggestions-dropoff" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+                                <div id="suggestions-dropoff" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg max-h-56 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+                                <!-- Multi-entrance helper for Drop-off -->
+                                <div id="entrance-picker-dropoff" class="hidden mt-2 p-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 space-y-1.5">
+                                    <p class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+                                        <i class="fa-solid fa-door-open mr-1"></i>Multiple entrances detected — pick one for direct runner access:
+                                    </p>
+                                    <div id="entrance-options-dropoff" class="flex flex-wrap gap-1.5"></div>
+                                </div>
                             </div>
                         </div>
 
@@ -407,193 +421,200 @@
                     </div>
                 </div>
 
-                <button type="button" onclick="saveKycProfile()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
-                    <i class="fa-solid fa-circle-check mr-1.5"></i>Save & Verify Profile
-                </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ID / Passport Photo</label>
+                        <input type="file" id="kyc-doc-file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 dark:file:bg-emerald-950 dark:file:text-emerald-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Clear Selfie Photo</label>
+                        <input type="file" id="kyc-selfie-file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 dark:file:bg-emerald-950 dark:file:text-emerald-300">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                    <button type="button" onclick="saveKycProfile()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+                        <i class="fa-solid fa-shield-check mr-1.5"></i>Save & Verify Profile
+                    </button>
+                </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- PAGE 3: COMPLAINTS & DISPUTE RESOLUTION                   -->
+        <!-- PAGE 3: SUPPORT & DISPUTE RESOLUTION                      -->
         <!-- ========================================================= -->
         <section id="page-disputes" class="hidden max-w-2xl mx-auto space-y-6">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div>
                     <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Support & Dispute Centre</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Report a missing item, late runner, or payment issue for fast resolution.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Report an issue with an active or completed errand for quick mediation.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Errand Reference</label>
+                        <input type="text" id="dispute-ref" placeholder="e.g. Groceries & Spaza" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Issue Type</label>
+                        <select id="dispute-reason" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                            <option value="Missing or Damaged Item">Missing or Damaged Item</option>
+                            <option value="Runner Delayed / Unreachable">Runner Delayed / Unreachable</option>
+                            <option value="Wrong Drop-off Entrance">Wrong Drop-off Entrance</option>
+                            <option value="Payment / Refund Query">Payment / Refund Query</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Errand Reference / Title</label>
-                    <input type="text" id="dispute-ref" placeholder="e.g. Grocery Run from Checkers" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Details</label>
+                    <textarea id="dispute-notes" rows="3" placeholder="Tell us what happened..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Issue Category</label>
-                    <select id="dispute-reason" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
-                        <option value="Item Missing or Damaged">Item Missing or Damaged</option>
-                        <option value="Runner Delayed / Unresponsive">Runner Delayed / Unresponsive</option>
-                        <option value="Incorrect Amount Charged">Incorrect Amount Charged</option>
-                        <option value="Safety or Conduct Concern">Safety or Conduct Concern</option>
-                    </select>
+                <div class="flex justify-end">
+                    <button type="button" onclick="submitDispute()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                        <i class="fa-solid fa-paper-plane mr-1"></i>Submit Ticket
+                    </button>
                 </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">What happened?</label>
-                    <textarea id="dispute-details" rows="3" placeholder="Describe the issue clearly so our team can assist..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
-                </div>
-
-                <button type="button" onclick="submitDisputeTicket()" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-emerald-600 hover:opacity-95 text-white font-extrabold text-sm transition">
-                    Submit Support Ticket
-                </button>
             </div>
 
-            <!-- Submitted Tickets List -->
             <div id="disputes-list" class="space-y-3"></div>
         </section>
 
     </main>
 
-    <!-- Hidden PayFast Form (For Real Checkout Redirect) -->
+    <!-- Hidden PayFast Checkout Form -->
     <form id="payfast-form" action="https://www.payfast.co.za/eng/process" method="POST" class="hidden">
         <input type="hidden" name="merchant_id" value="10000100">
         <input type="hidden" name="merchant_key" value="46f0cd694581a">
         <input type="hidden" name="amount" id="pf-amount" value="55.00">
-        <input type="hidden" name="item_name" id="pf-item-name" value="SouthRun Errand">
+        <input type="hidden" name="item_name" id="pf-item-name" value="SouthRun Local Errand">
     </form>
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs font-semibold">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-message">Notification</span>
+    </div>
 
-    <!-- ========================================================= -->
-    <!-- APPLICATION LOGIC (CLEAN, COMPLETE, NO SYNTAX ERRORS)     -->
-    <!-- ========================================================= -->
     <script>
-        // -------------------------------------------------------------
-        // 1. STATE & LOCAL STORAGE PERSISTENCE
-        // -------------------------------------------------------------
-        const STORAGE_KEY = 'southrun_app_state_v1';
+        // =========================================================================
+        // STATE & SOUTH AFRICAN LOCATION DATABASE (WITH MULTI-ENTRANCE SUPPORT)
+        // =========================================================================
+        const STORAGE_KEYS = {
+            PROFILE: 'southrun_profile_v1',
+            ERRANDS: 'southrun_errands_v1',
+            ACTIVE: 'southrun_active_v1',
+            DISPUTES: 'southrun_disputes_v1',
+            THEME: 'southrun_theme_v1'
+        };
 
-        const state = {
-            role: 'customer',
-            category: 'Groceries & Spaza',
-            price: 55,
+        const SA_PLACES = [
+            { name: 'Mall of the South', area: 'Aspen Hills, Johannesburg South', lat: -26.2869, lng: 28.0574, entrances: ['Main Entrance (Checkers / Woolworths)', 'Entrance 2 (Game / Food Court)', 'Entrance 3 (Underground Parking P1)', 'Rooftop Parking Entrance'] },
+            { name: 'The Glen Shopping Centre', area: 'Oakdene, Johannesburg South', lat: -26.2618, lng: 28.0537, entrances: ['Main Entrance (Pick n Pay)', 'Upper Level Entrance (Woolworths)', 'Entrance 3 (Dis-Chem / Spur)', 'Comaro Road Drop-off Bay'] },
+            { name: 'Southgate Mall', area: 'Mondeor, Johannesburg South', lat: -26.2683, lng: 27.9949, entrances: ['Entrance 1 (Main Taxi Rank & Pick n Pay)', 'Entrance 2 (Checkers Hyper)', 'Entrance 4 (Food Court / Ster-Kinekor)'] },
+            { name: 'Columbine Square', area: 'Suideroord, Johannesburg South', lat: -26.2591, lng: 28.0185, entrances: ['Main Front Parking (SuperSpar)', 'Side Entrance (Pharmacy & Takeaway)'] },
+            { name: 'Mulbarton Hospital (Netcare)', area: 'Mulbarton, Johannesburg South', lat: -26.2825, lng: 28.0462, entrances: ['Main Reception Entrance', 'Emergency / Casualty Gate', 'Medical Suites Entrance'] },
+            { name: 'Bassonia Shopping Centre', area: 'Bassonia, Johannesburg South', lat: -26.2764, lng: 28.0672, entrances: ['Upper Deck Entrance (Woolworths Food)', 'Lower Level Entrance'] },
+            { name: 'Sandton City Mall', area: 'Sandton, Johannesburg', lat: -26.1076, lng: 28.0567, entrances: ['Rivonia Road Main Entrance', 'Alice Lane Entrance', 'Nelson Mandela Square Entrance', 'Proteas Court Entrance'] },
+            { name: 'Mall of Africa', area: 'Waterfall City, Midrand', lat: -26.0156, lng: 28.1072, entrances: ['Entrance 1 (Town Square)', 'Entrance 4 (Checkers Hyper)', 'Entrance 8 (Woolworths)', 'Entrance 12 (Game)'] },
+            { name: 'Eastgate Shopping Centre', area: 'Bedfordview, Ekurhuleni', lat: -26.1786, lng: 28.1173, entrances: ['Entrance 1 (Piazza)', 'Entrance 3 (Checkers)', 'Entrance 5 (Woolworths)'] },
+            { name: 'Menlyn Park Shopping Centre', area: 'Menlyn, Pretoria', lat: -25.7825, lng: 28.2753, entrances: ['Atterbury Road Entrance', 'Lois Avenue Main Entrance', 'Garsfontein Road Entrance'] },
+            { name: 'V&A Waterfront', area: 'Cape Town Harbour', lat: -33.9036, lng: 18.4205, entrances: ['Victoria Wharf Main Entrance', 'Clock Tower Entrance', 'Silo District Entrance'] },
+            { name: 'Canal Walk Shopping Centre', area: 'Century City, Cape Town', lat: -33.8933, lng: 18.5117, entrances: ['Entrance 1 (Pick n Pay)', 'Entrance 5 (Food Court)', 'Entrance 9 (Checkers)'] },
+            { name: 'Gateway Theatre of Shopping', area: 'Umhlanga, Durban', lat: -29.7254, lng: 31.0663, entrances: ['Palm Boulevard Main Entrance', 'Expo Explore Entrance', 'Cinema Level Entrance'] },
+            { name: 'Chris Hani Baragwanath Hospital', area: 'Diepkloof, Soweto', lat: -26.2614, lng: 27.9424, entrances: ['Main Gate (Chris Hani Rd)', 'Outpatients Gate', 'St John Eye Hospital Gate'] },
+            { name: 'Maponya Mall', area: 'Klipspruit, Soweto', lat: -26.2597, lng: 27.9016, entrances: ['Main Entrance (Pick n Pay)', 'Woolworths Entrance', 'Taxi Rank Entrance'] }
+        ];
+
+        const appState = {
+            selectedCategory: 'Groceries & Spaza',
             paymentMethod: 'payfast',
-            customImageDataUrl: '',
-            routeDistanceKm: null,
-            recommendedTransport: 'Walk / Bicycle',
-            pickupCoords: null,
-            dropoffCoords: null,
-            kyc: {
+            customImageBase64: '',
+            userCoords: null,
+            pickupLocation: { text: '', lat: null, lng: null, baseName: '', selectedEntrance: '' },
+            dropoffLocation: { text: '', lat: null, lng: null, baseName: '', selectedEntrance: '' },
+            estimatedDistanceKm: null,
+            distanceFee: 0,
+            matchedTransport: 'Walk / Bicycle',
+            profile: JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE) || 'null') || {
                 verified: false,
                 fullName: '',
                 phone: '',
                 docType: 'sa_id',
                 docNumber: ''
             },
-            activeErrand: null,
-            jobs: [],
-            disputes: []
+            errands: JSON.parse(localStorage.getItem(STORAGE_KEYS.ERRANDS) || '[]'),
+            activeErrand: JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE) || 'null'),
+            disputes: JSON.parse(localStorage.getItem(STORAGE_KEYS.DISPUTES) || '[]')
         };
 
-        // Helpful local SA landmark suggestions when typing
-        const SA_QUICK_PLACES = [
-            'Checkers Hyper',
-            'Pick n Pay',
-            'Woolworths Food',
-            'Shoprite',
-            'Dis-Chem Pharmacy',
-            'Clicks Pharmacy',
-            'Home Affairs Office',
-            'PostNet',
-            'Mall of Africa, Midrand',
-            'Sandton City, Sandton',
-            'Eastgate Shopping Centre, Bedfordview',
-            'Cresta Shopping Centre, Randburg',
-            'Maponya Mall, Soweto',
-            'Menlyn Park, Pretoria',
-            'Gateway Theatre of Shopping, Umhlanga',
-            'Canal Walk, Century City, Cape Town',
-            'V&A Waterfront, Cape Town'
-        ];
+        let searchTimers = { pickup: null, dropoff: null };
 
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const saved = JSON.parse(raw);
-                if (saved.kyc) state.kyc = saved.kyc;
-                if (saved.activeErrand) state.activeErrand = saved.activeErrand;
-                if (Array.isArray(saved.jobs)) state.jobs = saved.jobs;
-                if (Array.isArray(saved.disputes)) state.disputes = saved.disputes;
-            } catch (e) {
-                console.warn('Could not load saved state:', e);
+        // =========================================================================
+        // INITIALIZATION & THEME
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            syncProfileUI();
+            renderActiveErrandTracker();
+            renderRunnerFeed();
+            renderDisputesList();
+            updatePriceDisplay();
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#input-pickup') && !e.target.closest('#suggestions-pickup')) {
+                    document.getElementById('suggestions-pickup').classList.add('hidden');
+                }
+                if (!e.target.closest('#input-dropoff') && !e.target.closest('#suggestions-dropoff')) {
+                    document.getElementById('suggestions-dropoff').classList.add('hidden');
+                }
+            });
+        });
+
+        function initTheme() {
+            const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-sm text-amber-400';
             }
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    kyc: state.kyc,
-                    activeErrand: state.activeErrand,
-                    jobs: state.jobs,
-                    disputes: state.disputes
-                }));
-            } catch (e) {
-                console.warn('Could not save state:', e);
-            }
-        }
-
-        // -------------------------------------------------------------
-        // 2. TOAST NOTIFICATIONS & THEME
-        // -------------------------------------------------------------
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = type === 'error'
-                ? 'bg-rose-600 text-white'
-                : type === 'info'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-emerald-600 text-white';
-
-            toast.className = `${colors} px-4 py-3 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto transition-all duration-300`;
-            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${message}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
         }
 
         function toggleDarkMode() {
-            const html = document.documentElement;
-            html.classList.toggle('dark');
-            const isDark = html.classList.contains('dark');
-            localStorage.setItem('southrun_dark_mode', isDark ? '1' : '0');
-            document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun text-amber-400 text-sm' : 'fa-solid fa-moon text-sm';
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').className = isDark
+                ? 'fa-solid fa-sun text-sm text-amber-400'
+                : 'fa-solid fa-moon text-sm';
         }
 
-        // -------------------------------------------------------------
-        // 3. NAVIGATION & ROLE SWITCHING
-        // -------------------------------------------------------------
+        function showToast(message, type = 'success') {
+            const banner = document.getElementById('toast-banner');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-message').textContent = message;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-exclamation text-rose-400 text-base'
+                : 'fa-solid fa-circle-check text-emerald-400 text-base';
+            banner.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3500);
+        }
+
+        // =========================================================================
+        // NAVIGATION & TABS
+        // =========================================================================
         function navigateTo(page) {
             ['marketplace', 'profile', 'disputes'].forEach(p => {
                 document.getElementById(`page-${p}`).classList.toggle('hidden', p !== page);
-                const navBtn = document.getElementById(`nav-${p}`);
-                if (navBtn) {
-                    if (p === page) {
-                        navBtn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 transition';
-                    } else {
-                        navBtn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5';
-                    }
-                }
+                const btn = document.getElementById(`nav-${p}`);
+                btn.className = p === page
+                    ? 'px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 transition flex items-center gap-1.5'
+                    : 'px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5';
             });
-            if (page === 'disputes') renderDisputes();
         }
 
         function switchRole(role) {
-            state.role = role;
             const isCustomer = role === 'customer';
             document.getElementById('view-customer').classList.toggle('hidden', !isCustomer);
             document.getElementById('view-runner').classList.toggle('hidden', isCustomer);
@@ -609,15 +630,11 @@
             if (!isCustomer) renderRunnerFeed();
         }
 
-        // -------------------------------------------------------------
-        // 4. CATEGORY & CUSTOM TASK PHOTO UPLOAD
-        // -------------------------------------------------------------
-        function selectCategory(category, basePrice) {
-            state.category = category;
-            state.price = basePrice;
-            document.getElementById('input-price').value = basePrice;
-            updatePriceDisplay();
-
+        // =========================================================================
+        // CATEGORY, CUSTOM TASK PHOTO & PAYMENT
+        // =========================================================================
+        function selectCategory(category, price) {
+            appState.selectedCategory = category;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 const active = btn.dataset.cat === category;
                 btn.className = active
@@ -625,17 +642,18 @@
                     : 'cat-btn p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-400 text-left transition';
             });
 
-            const drawer = document.getElementById('custom-task-drawer');
-            drawer.classList.toggle('hidden', category !== 'Custom Task');
+            document.getElementById('custom-task-drawer').classList.toggle('hidden', category !== 'Custom Task');
+            document.getElementById('input-price').value = price;
+            updatePriceDisplay();
         }
 
         function handleCustomImageUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function (e) {
-                state.customImageDataUrl = e.target.result;
-                document.getElementById('custom-image-preview').src = state.customImageDataUrl;
+            reader.onload = (e) => {
+                appState.customImageBase64 = e.target.result;
+                document.getElementById('custom-image-preview').src = e.target.result;
                 document.getElementById('custom-image-preview-wrap').classList.remove('hidden');
                 document.getElementById('btn-remove-custom-image').classList.remove('hidden');
             };
@@ -643,249 +661,371 @@
         }
 
         function removeCustomImage() {
-            state.customImageDataUrl = '';
+            appState.customImageBase64 = '';
             document.getElementById('custom-task-image').value = '';
             document.getElementById('custom-image-preview').src = '';
             document.getElementById('custom-image-preview-wrap').classList.add('hidden');
             document.getElementById('btn-remove-custom-image').classList.add('hidden');
         }
 
-        function updatePriceDisplay() {
-            const val = parseFloat(document.getElementById('input-price').value) || 0;
-            state.price = val;
-            document.getElementById('route-fee-badge').textContent = `Est. R${val}`;
-        }
-
-        // -------------------------------------------------------------
-        // 5. CURRENT GPS LOCATION & LIVE LOCATION SUGGESTIONS
-        // -------------------------------------------------------------
-        function getBrowserPosition() {
-            return new Promise((resolve, reject) => {
-                if (!navigator.geolocation) {
-                    reject(new Error('Geolocation not supported'));
-                    return;
-                }
-                navigator.geolocation.getCurrentPosition(
-                    pos => resolve(pos.coords),
-                    err => reject(err),
-                    { enableHighAccuracy: true, timeout: 8000 }
-                );
-            });
-        }
-
-        async function reverseLookupAddress(lat, lon) {
-            try {
-                const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error('Reverse lookup failed');
-                const data = await res.json();
-                const addr = data.address || {};
-                const parts = [
-                    addr.road || addr.suburb || addr.neighbourhood,
-                    addr.city || addr.town || addr.village || 'South Africa'
-                ].filter(Boolean);
-                return parts.join(', ');
-            } catch (e) {
-                return `Current Location (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
-            }
-        }
-
-        async function useCurrentGPSLocation() {
-            const btn = document.getElementById('btn-gps-location');
-            const status = document.getElementById('gps-status-text');
-            btn.disabled = true;
-            status.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-emerald-600 mr-1"></i>Finding your current location...`;
-
-            try {
-                const coords = await getBrowserPosition();
-                state.dropoffCoords = { lat: coords.latitude, lon: coords.longitude };
-                const label = await reverseLookupAddress(coords.latitude, coords.longitude);
-                document.getElementById('input-dropoff').value = label;
-                status.innerHTML = `<span class="text-emerald-700 dark:text-emerald-400 font-semibold"><i class="fa-solid fa-location-dot mr-1"></i>Drop-off set to: ${label}</span>`;
-                showToast('Current location added to drop-off!');
-                scheduleAutoDistance();
-            } catch (err) {
-                status.innerHTML = `<span class="text-amber-700 dark:text-amber-400">GPS blocked or unavailable — simply type your address below and tap a suggestion.</span>`;
-                showToast('Could not read GPS — type your address instead.', 'info');
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        let suggestionTimer = null;
-        function onLocationInput(field) {
-            const input = document.getElementById(`input-${field}`);
-            const box = document.getElementById(`suggestions-${field}`);
-            const query = input.value.trim();
-
-            scheduleAutoDistance();
-
-            if (!query) {
-                // Show helpful quick places when focused & empty
-                renderSuggestions(field, SA_QUICK_PLACES.slice(0, 6).map(label => ({ label, coords: null })));
-                return;
-            }
-
-            // Instant local matches first
-            const localMatches = SA_QUICK_PLACES
-                .filter(p => p.toLowerCase().includes(query.toLowerCase()))
-                .slice(0, 4)
-                .map(label => ({ label, coords: null }));
-
-            renderSuggestions(field, localMatches);
-
-            clearTimeout(suggestionTimer);
-            suggestionTimer = setTimeout(async () => {
-                if (query.length < 3) return;
-                try {
-                    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=za&limit=5&q=${encodeURIComponent(query)}`;
-                    const res = await fetch(url);
-                    if (!res.ok) return;
-                    const results = await res.json();
-                    const remoteMatches = results.map(item => ({
-                        label: item.display_name.split(',').slice(0, 3).join(','),
-                        coords: { lat: parseFloat(item.lat), lon: parseFloat(item.lon) }
-                    }));
-                    const combined = [...localMatches, ...remoteMatches].slice(0, 6);
-                    if (document.activeElement === input && combined.length > 0) {
-                        renderSuggestions(field, combined);
-                    }
-                } catch (e) {
-                    // Keep local matches if offline
-                }
-            }, 350);
-        }
-
-        function renderSuggestions(field, items) {
-            const box = document.getElementById(`suggestions-${field}`);
-            if (!items || items.length === 0) {
-                box.classList.add('hidden');
-                return;
-            }
-            box.innerHTML = items.map((item, idx) => `
-                <button type="button" data-idx="${idx}" class="w-full text-left px-3.5 py-2.5 text-xs hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2 text-slate-700 dark:text-slate-200 transition">
-                    <i class="fa-solid fa-location-dot text-emerald-600 shrink-0"></i>
-                    <span class="truncate">${item.label}</span>
-                </button>
-            `).join('');
-
-            box.querySelectorAll('button').forEach((btn, idx) => {
-                btn.addEventListener('mousedown', (e) => {
-                    e.preventDefault();
-                    const chosen = items[idx];
-                    document.getElementById(`input-${field}`).value = chosen.label;
-                    if (field === 'pickup') state.pickupCoords = chosen.coords;
-                    if (field === 'dropoff') state.dropoffCoords = chosen.coords;
-                    box.classList.add('hidden');
-                    scheduleAutoDistance();
-                });
-            });
-
-            box.classList.remove('hidden');
-        }
-
-        // Hide dropdowns when clicking outside
-        document.addEventListener('click', (e) => {
-            ['pickup', 'dropoff'].forEach(field => {
-                const input = document.getElementById(`input-${field}`);
-                const box = document.getElementById(`suggestions-${field}`);
-                if (input && box && !input.contains(e.target) && !box.contains(e.target)) {
-                    box.classList.add('hidden');
-                }
-            });
-        });
-
-        // -------------------------------------------------------------
-        // 6. AUTOMATIC SYSTEM ROUTE DISTANCE CALCULATION
-        // -------------------------------------------------------------
-        let distanceTimer = null;
-        function scheduleAutoDistance() {
-            clearTimeout(distanceTimer);
-            distanceTimer = setTimeout(calculateSystemRouteDistance, 500);
-        }
-
-        async function geocodePlace(text) {
-            try {
-                const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=za&limit=1&q=${encodeURIComponent(text)}`;
-                const res = await fetch(url);
-                if (!res.ok) return null;
-                const data = await res.json();
-                if (data && data[0]) {
-                    return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
-                }
-            } catch (e) {
-                return null;
-            }
-            return null;
-        }
-
-        function haversineKm(c1, c2) {
-            const R = 6371;
-            const dLat = (c2.lat - c1.lat) * Math.PI / 180;
-            const dLon = (c2.lon - c1.lon) * Math.PI / 180;
-            const a = Math.sin(dLat / 2) ** 2 +
-                Math.cos(c1.lat * Math.PI / 180) * Math.cos(c2.lat * Math.PI / 180) *
-                Math.sin(dLon / 2) ** 2;
-            const straight = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-            return Math.max(0.8, Math.round(straight * 1.25 * 10) / 10); // Road factor
-        }
-
-        async function calculateSystemRouteDistance() {
-            const pickupText = document.getElementById('input-pickup').value.trim();
-            const dropoffText = document.getElementById('input-dropoff').value.trim();
-            const distLabel = document.getElementById('route-distance-label');
-            const transLabel = document.getElementById('route-transport-label');
-
-            if (!pickupText || !dropoffText) {
-                distLabel.textContent = 'Enter pickup & drop-off to auto-detect distance';
-                transLabel.textContent = 'Transport mode matches automatically (Walk / Bike / Car)';
-                return;
-            }
-
-            distLabel.textContent = 'Calculating route distance...';
-
-            const c1 = state.pickupCoords || await geocodePlace(pickupText);
-            const c2 = state.dropoffCoords || await geocodePlace(dropoffText);
-
-            let km = 3.5;
-            if (c1 && c2) {
-                km = haversineKm(c1, c2);
-            } else {
-                // Fallback deterministic estimate if addresses are informal landmarks
-                km = Math.max(1.5, Math.min(18, Math.round(((pickupText.length + dropoffText.length) % 12 + 2) * 10) / 10));
-            }
-
-            state.routeDistanceKm = km;
-            if (km <= 3) {
-                state.recommendedTransport = 'Walk / Bicycle';
-            } else if (km <= 15) {
-                state.recommendedTransport = 'Motorbike / Scooter';
-            } else {
-                state.recommendedTransport = 'Car / Bakkie';
-            }
-
-            distLabel.textContent = `Estimated Route: ~${km} km`;
-            transLabel.textContent = `Recommended Runner Transport: ${state.recommendedTransport}`;
-        }
-
-        // -------------------------------------------------------------
-        // 7. PAYMENT & SUBMITTING AN ERRAND
-        // -------------------------------------------------------------
         function selectPayment(method) {
-            state.paymentMethod = method;
+            appState.paymentMethod = method;
             const isPf = method === 'payfast';
             document.getElementById('pay-btn-payfast').className = isPf
                 ? 'px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 text-xs font-bold text-emerald-800 dark:text-emerald-300 transition'
                 : 'px-3 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 transition';
-
             document.getElementById('pay-btn-cash').className = !isPf
                 ? 'px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 text-xs font-bold text-emerald-800 dark:text-emerald-300 transition'
                 : 'px-3 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 transition';
         }
 
+        // =========================================================================
+        // GPS LOCATION, NEARBY-PROGRESSIVE SUGGESTIONS & MULTI-ENTRANCE DETECTION
+        // =========================================================================
+        function haversineKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function getReferenceCoords(field) {
+            if (appState.userCoords) return appState.userCoords;
+            const other = field === 'pickup' ? appState.dropoffLocation : appState.pickupLocation;
+            if (other && other.lat !== null) return { lat: other.lat, lng: other.lng };
+            return null;
+        }
+
+        async function useCurrentGPSLocation() {
+            const statusEl = document.getElementById('gps-status-text');
+            const btn = document.getElementById('btn-gps-location');
+            if (!navigator.geolocation) {
+                showToast('GPS is not supported on this browser — please type your address.', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-emerald-600 mr-1"></i>Detecting your exact location...';
+
+            navigator.geolocation.getCurrentPosition(
+                async (pos) => {
+                    const lat = pos.coords.latitude;
+                    const lng = pos.coords.longitude;
+                    let readableAddress = `Current GPS Pin (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+
+                    try {
+                        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`);
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data && data.display_name) {
+                                readableAddress = data.display_name.split(',').slice(0, 3).join(',').trim();
+                            }
+                        }
+                    } catch (e) {
+                        // Keep coordinate label fallback
+                    }
+
+                    appState.userCoords = { lat, lng, label: readableAddress };
+                    document.getElementById('input-dropoff').value = readableAddress;
+                    confirmLocationSelection('dropoff', {
+                        name: readableAddress,
+                        area: 'Current GPS Location',
+                        lat,
+                        lng,
+                        entrances: detectEntrancesFromName(readableAddress)
+                    });
+
+                    statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Location locked: <strong>${readableAddress}</strong>. Nearby places appear first!`;
+                    btn.disabled = false;
+                    showToast('Current location set for Drop-off!');
+                },
+                () => {
+                    btn.disabled = false;
+                    statusEl.textContent = 'Could not access GPS permission — type your location below for instant suggestions.';
+                    showToast('Location permission denied. Type your address instead.', 'error');
+                },
+                { enableHighAccuracy: true, timeout: 9000 }
+            );
+        }
+
+        function detectEntrancesFromName(placeName) {
+            const lower = (placeName || '').toLowerCase();
+            const known = SA_PLACES.find(p => lower.includes(p.name.toLowerCase()));
+            if (known && known.entrances) return known.entrances;
+
+            if (/\b(mall|shopping centre|shopping center|plaza|square|galleria)\b/i.test(lower)) {
+                return ['Main Entrance', 'Supermarket / Anchor Entrance', 'Food Court Entrance', 'Underground / Rooftop Parking'];
+            }
+            if (/\b(hospital|clinic|medical centre|medical center)\b/i.test(lower)) {
+                return ['Main Reception Entrance', 'Emergency / Casualty Gate', 'Outpatients / Pharmacy Entrance'];
+            }
+            if (/\b(estate|complex|village|park|gardens|apartments|office park)\b/i.test(lower)) {
+                return ['Main Security Gate', 'Visitors Gate', 'Deliveries / Pedestrian Gate'];
+            }
+            if (/\b(university|campus|college|school|station)\b/i.test(lower)) {
+                return ['Main Gate', 'North / East Gate', 'Drop-off & Visitor Gate'];
+            }
+            return [];
+        }
+
+        function onLocationInput(field) {
+            const inputEl = document.getElementById(`input-${field}`);
+            const query = inputEl.value.trim();
+
+            appState[`${field}Location`].text = query;
+            appState[`${field}Location`].selectedEntrance = '';
+            document.getElementById(`entrance-picker-${field}`).classList.add('hidden');
+
+            clearTimeout(searchTimers[field]);
+            searchTimers[field] = setTimeout(() => {
+                buildProgressiveSuggestions(field, query);
+            }, 220);
+        }
+
+        async function buildProgressiveSuggestions(field, query) {
+            const box = document.getElementById(`suggestions-${field}`);
+            const refCoords = getReferenceCoords(field);
+            const qLower = query.toLowerCase();
+
+            // 1. Score local SA places & sort closest nearby first -> progressing further away
+            let localMatches = SA_PLACES
+                .filter(p => !qLower || p.name.toLowerCase().includes(qLower) || p.area.toLowerCase().includes(qLower))
+                .map(p => {
+                    const distKm = refCoords ? haversineKm(refCoords.lat, refCoords.lng, p.lat, p.lng) : null;
+                    return { ...p, distKm };
+                });
+
+            if (refCoords) {
+                localMatches.sort((a, b) => a.distKm - b.distKm);
+            }
+
+            let combined = [...localMatches];
+
+            // 2. Query OpenStreetMap Nominatim biased toward nearby coordinates when 3+ chars typed
+            if (query.length >= 3) {
+                try {
+                    let url = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=za&limit=6&q=${encodeURIComponent(query)}`;
+                    if (refCoords) {
+                        const delta = 0.25; // ~25 km nearby bias
+                        url += `&viewbox=${refCoords.lng - delta},${refCoords.lat + delta},${refCoords.lng + delta},${refCoords.lat - delta}`;
+                    }
+                    const res = await fetch(url);
+                    if (res.ok) {
+                        const results = await res.json();
+                        results.forEach(item => {
+                            const parts = item.display_name.split(',');
+                            const shortName = parts[0].trim();
+                            const areaText = parts.slice(1, 3).join(',').trim() || 'South Africa';
+                            const lat = parseFloat(item.lat);
+                            const lng = parseFloat(item.lon);
+                            const distKm = refCoords ? haversineKm(refCoords.lat, refCoords.lng, lat, lng) : null;
+
+                            if (!combined.some(c => c.name.toLowerCase() === shortName.toLowerCase())) {
+                                combined.push({
+                                    name: shortName,
+                                    area: areaText,
+                                    lat,
+                                    lng,
+                                    distKm,
+                                    entrances: detectEntrancesFromName(`${shortName} ${areaText}`)
+                                });
+                            }
+                        });
+                    }
+                } catch (e) {
+                    // Use local matches if offline
+                }
+            }
+
+            if (refCoords) {
+                combined.sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999));
+            }
+
+            const topSuggestions = combined.slice(0, 6);
+            if (topSuggestions.length === 0) {
+                box.classList.add('hidden');
+                scheduleAutoRouteCalculation();
+                return;
+            }
+
+            box.innerHTML = topSuggestions.map((place, idx) => {
+                const distBadge = place.distKm !== null
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${place.distKm <= 5 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">${place.distKm.toFixed(1)} km away</span>`
+                    : '';
+                const multiEntranceTag = place.entrances && place.entrances.length > 0
+                    ? `<span class="text-[10px] text-amber-600 dark:text-amber-400 font-semibold ml-1.5"><i class="fa-solid fa-door-open"></i> Multiple entrances</span>`
+                    : '';
+
+                return `
+                    <button type="button" data-idx="${idx}" class="suggestion-item w-full text-left px-3.5 py-2.5 hover:bg-emerald-50/70 dark:hover:bg-slate-800 transition flex items-start justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-bold text-slate-900 dark:text-white">${place.name}${multiEntranceTag}</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">${place.area}</div>
+                        </div>
+                        <div class="shrink-0 mt-0.5">${distBadge}</div>
+                    </button>
+                `;
+            }).join('');
+
+            box.querySelectorAll('.suggestion-item').forEach((btn, idx) => {
+                btn.addEventListener('click', () => confirmLocationSelection(field, topSuggestions[idx]));
+            });
+
+            box.classList.remove('hidden');
+        }
+
+        function confirmLocationSelection(field, place) {
+            const inputEl = document.getElementById(`input-${field}`);
+            const box = document.getElementById(`suggestions-${field}`);
+            const fullLabel = place.area && place.area !== 'Current GPS Location'
+                ? `${place.name}, ${place.area}`
+                : place.name;
+
+            inputEl.value = fullLabel;
+            box.classList.add('hidden');
+
+            appState[`${field}Location`] = {
+                text: fullLabel,
+                lat: place.lat,
+                lng: place.lng,
+                baseName: place.name,
+                selectedEntrance: ''
+            };
+
+            const entrances = (place.entrances && place.entrances.length > 0)
+                ? place.entrances
+                : detectEntrancesFromName(fullLabel);
+
+            const pickerWrap = document.getElementById(`entrance-picker-${field}`);
+            const optionsWrap = document.getElementById(`entrance-options-${field}`);
+
+            if (entrances.length > 0) {
+                optionsWrap.innerHTML = entrances.map(ent => `
+                    <button type="button" onclick="selectEntrance('${field}', '${ent.replace(/'/g, "\\'")}')"
+                        class="entrance-chip-${field} px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 text-[11px] font-semibold text-slate-800 dark:text-slate-200 hover:bg-emerald-600 hover:text-white transition">
+                        ${ent}
+                    </button>
+                `).join('');
+                pickerWrap.classList.remove('hidden');
+            } else {
+                pickerWrap.classList.add('hidden');
+            }
+
+            scheduleAutoRouteCalculation();
+        }
+
+        function selectEntrance(field, entranceLabel) {
+            const loc = appState[`${field}Location`];
+            loc.selectedEntrance = entranceLabel;
+            const updatedText = `${loc.baseName} (${entranceLabel})`;
+            loc.text = updatedText;
+            document.getElementById(`input-${field}`).value = updatedText;
+
+            document.querySelectorAll(`.entrance-chip-${field}`).forEach(chip => {
+                const isSelected = chip.textContent.trim() === entranceLabel;
+                chip.className = isSelected
+                    ? `entrance-chip-${field} px-2.5 py-1 rounded-lg bg-emerald-600 text-white border border-emerald-600 text-[11px] font-bold transition`
+                    : `entrance-chip-${field} px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 text-[11px] font-semibold text-slate-800 dark:text-slate-200 hover:bg-emerald-600 hover:text-white transition`;
+            });
+
+            showToast(`Direct entrance set: ${entranceLabel}`);
+        }
+
+        // =========================================================================
+        // AUTOMATIC ROUTE DISTANCE & PRICING
+        // =========================================================================
+        let routeTimer = null;
+        function scheduleAutoRouteCalculation() {
+            clearTimeout(routeTimer);
+            routeTimer = setTimeout(calculateSystemRouteDistance, 350);
+        }
+
+        async function resolveCoordsForField(field) {
+            const loc = appState[`${field}Location`];
+            const rawText = document.getElementById(`input-${field}`).value.trim();
+            if (!rawText) return null;
+            if (loc.lat !== null && loc.lng !== null) return { lat: loc.lat, lng: loc.lng };
+
+            const localMatch = SA_PLACES.find(p => rawText.toLowerCase().includes(p.name.toLowerCase()));
+            if (localMatch) {
+                loc.lat = localMatch.lat;
+                loc.lng = localMatch.lng;
+                return { lat: localMatch.lat, lng: localMatch.lng };
+            }
+
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=za&limit=1&q=${encodeURIComponent(rawText)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data[0]) {
+                        loc.lat = parseFloat(data[0].lat);
+                        loc.lng = parseFloat(data[0].lon);
+                        return { lat: loc.lat, lng: loc.lng };
+                    }
+                }
+            } catch (e) {
+                // Fallback below
+            }
+            return null;
+        }
+
+        async function calculateSystemRouteDistance() {
+            const pickup = document.getElementById('input-pickup').value.trim();
+            const dropoff = document.getElementById('input-dropoff').value.trim();
+            const distLabel = document.getElementById('route-distance-label');
+            const transLabel = document.getElementById('route-transport-label');
+
+            if (!pickup || !dropoff) {
+                appState.estimatedDistanceKm = null;
+                appState.distanceFee = 0;
+                distLabel.textContent = 'Enter pickup & drop-off to auto-detect distance';
+                transLabel.textContent = 'Transport mode matches automatically (Walk / Bike / Car)';
+                updatePriceDisplay();
+                return;
+            }
+
+            distLabel.textContent = 'Calculating route distance...';
+            const pCoords = await resolveCoordsForField('pickup');
+            const dCoords = await resolveCoordsForField('dropoff');
+
+            let distKm = 2.2;
+            if (pCoords && dCoords) {
+                distKm = Math.max(0.5, haversineKm(pCoords.lat, pCoords.lng, dCoords.lat, dCoords.lng) * 1.25);
+            }
+
+            appState.estimatedDistanceKm = Number(distKm.toFixed(1));
+            appState.distanceFee = appState.estimatedDistanceKm > 3
+                ? Math.round((appState.estimatedDistanceKm - 3) * 6)
+                : 0;
+
+            if (appState.estimatedDistanceKm <= 3) {
+                appState.matchedTransport = 'Walk / Bicycle';
+            } else if (appState.estimatedDistanceKm <= 15) {
+                appState.matchedTransport = 'Motorbike / Scooter';
+            } else {
+                appState.matchedTransport = 'Car / Bakkie';
+            }
+
+            distLabel.textContent = `Estimated Route: ~${appState.estimatedDistanceKm} km`;
+            transLabel.textContent = `Matched Transport: ${appState.matchedTransport}${appState.distanceFee > 0 ? ` (+R${appState.distanceFee} distance adjustment)` : ''}`;
+            updatePriceDisplay();
+        }
+
+        function updatePriceDisplay() {
+            const baseOffer = Math.max(30, Number(document.getElementById('input-price').value) || 55);
+            const total = baseOffer + appState.distanceFee;
+            document.getElementById('route-fee-badge').textContent = `Est. R${total}`;
+        }
+
+        // =========================================================================
+        // POST ERRAND, ACTIVE TRACKER & RUNNER FEED
+        // =========================================================================
         function submitErrandRequest() {
-            if (!state.kyc.verified) {
-                showToast('Please complete your quick ID/Passport check first!', 'error');
+            if (!appState.profile.verified) {
+                showToast('Please complete your one-time SA ID / Passport verification first.', 'error');
                 navigateTo('profile');
                 return;
             }
@@ -893,177 +1033,170 @@
             const pickup = document.getElementById('input-pickup').value.trim();
             const dropoff = document.getElementById('input-dropoff').value.trim();
             const notes = document.getElementById('input-notes').value.trim();
-            const price = parseFloat(document.getElementById('input-price').value) || 0;
+            const customTitle = document.getElementById('custom-task-title').value.trim();
+            const baseOffer = Math.max(30, Number(document.getElementById('input-price').value) || 55);
+            const totalFee = baseOffer + appState.distanceFee;
 
             if (!pickup || !dropoff) {
-                showToast('Please enter both pickup and drop-off locations.', 'error');
-                return;
-            }
-            if (price < 30) {
-                showToast('Minimum errand offer is R30.', 'error');
+                showToast('Please enter both Pickup and Drop-off locations.', 'error');
                 return;
             }
 
-            const customTitle = document.getElementById('custom-task-title').value.trim();
-            const displayTitle = (state.category === 'Custom Task' && customTitle)
-                ? customTitle
-                : state.category;
+            const title = appState.selectedCategory === 'Custom Task' && customTitle
+                ? `Custom: ${customTitle}`
+                : appState.selectedCategory;
 
             const newErrand = {
-                id: 'SR-' + Date.now().toString().slice(-5),
-                title: displayTitle,
-                category: state.category,
+                id: 'SR-' + Date.now().toString().slice(-6),
+                title,
+                category: appState.selectedCategory,
                 pickup,
                 dropoff,
-                notes: notes || 'Standard errand instructions',
-                price,
-                distanceKm: state.routeDistanceKm || 3.2,
-                transport: state.recommendedTransport,
-                paymentMethod: state.paymentMethod,
-                imageUrl: state.category === 'Custom Task' ? state.customImageDataUrl : '',
-                status: 'Posted',
-                customerName: state.kyc.fullName || 'Verified Customer',
-                createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                distanceKm: appState.estimatedDistanceKm || 2.0,
+                transport: appState.matchedTransport,
+                notes: notes || 'Standard errand — contact customer on arrival.',
+                customImage: appState.selectedCategory === 'Custom Task' ? appState.customImageBase64 : '',
+                totalFee,
+                paymentMethod: appState.paymentMethod,
+                status: 'Posted'
             };
 
-            state.activeErrand = newErrand;
-            state.jobs.unshift(newErrand);
-            saveState();
-            renderActiveErrand();
+            appState.errands.unshift(newErrand);
+            appState.activeErrand = newErrand;
+            localStorage.setItem(STORAGE_KEYS.ERRANDS, JSON.stringify(appState.errands));
+            localStorage.setItem(STORAGE_KEYS.ACTIVE, JSON.stringify(appState.activeErrand));
 
-            if (state.paymentMethod === 'payfast') {
-                showToast('Errand saved! Redirecting to PayFast checkout...');
-                document.getElementById('pf-amount').value = price.toFixed(2);
-                document.getElementById('pf-item-name').value = `SouthRun: ${displayTitle}`;
-                setTimeout(() => {
-                    document.getElementById('payfast-form').submit();
-                }, 800);
+            renderActiveErrandTracker();
+            renderRunnerFeed();
+
+            if (appState.paymentMethod === 'payfast') {
+                document.getElementById('pf-amount').value = totalFee.toFixed(2);
+                document.getElementById('pf-item-name').value = `SouthRun: ${title}`;
+                showToast('Errand saved! Redirecting to PayFast...');
+                setTimeout(() => document.getElementById('payfast-form').submit(), 900);
             } else {
-                showToast('Errand posted live to local runners!');
+                showToast('Errand posted to the Runner Feed!');
             }
         }
 
-        function renderActiveErrand() {
+        function renderActiveErrandTracker() {
             const card = document.getElementById('active-errand-card');
-            if (!state.activeErrand) {
+            const err = appState.activeErrand;
+            if (!err) {
                 card.classList.add('hidden');
                 return;
             }
-            const e = state.activeErrand;
-            document.getElementById('tracker-title').textContent = `${e.title} (${e.id})`;
-            document.getElementById('tracker-price').textContent = `R${e.price}`;
-            document.getElementById('tracker-pickup').textContent = e.pickup;
-            document.getElementById('tracker-dropoff').textContent = e.dropoff;
-
-            const steps = ['Posted', 'Accepted', 'On the Way', 'Delivered'];
-            const currentIdx = Math.max(0, steps.indexOf(e.status));
-            steps.forEach((s, idx) => {
-                const el = document.getElementById(`step-${idx + 1}`);
-                el.className = idx <= currentIdx
-                    ? 'p-2 rounded-xl bg-emerald-600 text-white'
-                    : 'p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500';
-            });
 
             card.classList.remove('hidden');
+            document.getElementById('tracker-title').textContent = `${err.title} (${err.id})`;
+            document.getElementById('tracker-price').textContent = `R${err.totalFee}`;
+            document.getElementById('tracker-pickup').textContent = err.pickup;
+            document.getElementById('tracker-dropoff').textContent = err.dropoff;
+
+            const stepMap = { 'Posted': 1, 'Accepted': 2, 'On the Way': 3, 'Delivered': 4 };
+            const current = stepMap[err.status] || 1;
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).className = i <= current
+                    ? 'p-2 rounded-xl bg-emerald-600 text-white font-bold'
+                    : 'p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500';
+            }
         }
 
         function clearActiveErrand() {
-            state.activeErrand = null;
-            saveState();
-            renderActiveErrand();
-            showToast('Ready for your next errand!', 'info');
+            appState.activeErrand = null;
+            localStorage.removeItem(STORAGE_KEYS.ACTIVE);
+            renderActiveErrandTracker();
         }
 
-        // -------------------------------------------------------------
-        // 8. RUNNER JOB FEED
-        // -------------------------------------------------------------
         function renderRunnerFeed() {
             const list = document.getElementById('runner-jobs-list');
             const filter = document.getElementById('runner-transport-filter').value;
+            const openJobs = appState.errands.filter(j => j.status === 'Posted' && (filter === 'all' || j.transport === filter));
 
-            const filtered = state.jobs.filter(job => {
-                if (filter === 'all') return true;
-                return job.transport === filter;
-            });
-
-            if (filtered.length === 0) {
+            if (openJobs.length === 0) {
                 list.innerHTML = `
                     <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 text-center space-y-2">
-                        <div class="text-3xl">🏃‍♂️</div>
-                        <h3 class="font-extrabold text-base text-slate-900 dark:text-white">No errands posted yet</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Switch to <strong>Post Errand</strong> to create a task, or check back shortly for new local requests.</p>
+                        <i class="fa-solid fa-person-running text-3xl text-emerald-500"></i>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">No open errands matching right now</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">New errands posted by customers will appear here immediately.</p>
                     </div>
                 `;
                 return;
             }
 
-            list.innerHTML = filtered.map(job => `
+            list.innerHTML = openJobs.map(job => `
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                    <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start justify-between gap-2">
                         <div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">${job.category}</span>
-                                <span class="text-xs text-slate-400">• ${job.distanceKm} km (${job.transport})</span>
-                            </div>
-                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mt-1">${job.title}</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">${job.transport} • ~${job.distanceKm} km</span>
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mt-1.5">${job.title}</h3>
                         </div>
-                        <div class="text-right shrink-0">
-                            <span class="text-lg font-black text-emerald-600 dark:text-emerald-400">R${job.price}</span>
-                            <span class="block text-[11px] text-slate-400 uppercase">${job.paymentMethod}</span>
-                        </div>
+                        <span class="text-lg font-black text-emerald-600 dark:text-emerald-400">R${job.totalFee}</span>
                     </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
-                        <div><span class="text-slate-400">Pickup:</span> <strong class="text-slate-800 dark:text-slate-200">${job.pickup}</strong></div>
-                        <div><span class="text-slate-400">Drop-off:</span> <strong class="text-slate-800 dark:text-slate-200">${job.dropoff}</strong></div>
+                    <div class="text-xs space-y-1.5 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
+                        <div><strong class="text-emerald-600">Pickup:</strong> ${job.pickup}</div>
+                        <div><strong class="text-rose-500">Drop-off:</strong> ${job.dropoff}</div>
+                        <div class="text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">${job.notes}</div>
                     </div>
-
-                    <p class="text-xs text-slate-600 dark:text-slate-300"><i class="fa-solid fa-note-sticky text-slate-400 mr-1.5"></i>${job.notes}</p>
-
-                    ${job.imageUrl ? `
-                        <div>
-                            <span class="text-[11px] font-semibold text-slate-400 block mb-1">Attached Reference Photo:</span>
-                            <img src="${job.imageUrl}" alt="Reference attachment" class="h-28 rounded-xl object-cover border border-slate-200 dark:border-slate-700">
-                        </div>
-                    ` : ''}
-
-                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">Posted by <strong>${job.customerName}</strong> • ${job.createdAt}</span>
-                        ${job.status === 'Posted'
-                            ? `<button onclick="acceptRunnerJob('${job.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">Accept Errand</button>`
-                            : `<span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>${job.status}</span>`
-                        }
-                    </div>
+                    ${job.customImage ? `<img src="${job.customImage}" alt="Reference photo" class="h-32 w-auto rounded-xl object-cover border border-slate-200 dark:border-slate-700">` : ''}
+                    <button type="button" onclick="acceptRunnerJob('${job.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                        Accept Errand (Earn R${job.totalFee})
+                    </button>
                 </div>
             `).join('');
         }
 
         function acceptRunnerJob(jobId) {
-            if (!state.kyc.verified) {
-                showToast('Please verify your ID/Passport before accepting jobs!', 'error');
+            if (!appState.profile.verified) {
+                showToast('Verify your SA ID / Passport on your Profile first.', 'error');
                 navigateTo('profile');
                 return;
             }
-            const job = state.jobs.find(j => j.id === jobId);
+            const job = appState.errands.find(j => j.id === jobId);
             if (!job) return;
             job.status = 'Accepted';
-            if (state.activeErrand && state.activeErrand.id === jobId) {
-                state.activeErrand.status = 'Accepted';
-                renderActiveErrand();
+            if (appState.activeErrand && appState.activeErrand.id === jobId) {
+                appState.activeErrand.status = 'Accepted';
+                localStorage.setItem(STORAGE_KEYS.ACTIVE, JSON.stringify(appState.activeErrand));
+                renderActiveErrandTracker();
             }
-            saveState();
+            localStorage.setItem(STORAGE_KEYS.ERRANDS, JSON.stringify(appState.errands));
             renderRunnerFeed();
-            showToast(`You accepted ${job.title}!`);
+            showToast(`Accepted ${job.title}!`);
         }
 
-        // -------------------------------------------------------------
-        // 9. KYC / PROFILE VERIFICATION
-        // -------------------------------------------------------------
+        // =========================================================================
+        // PROFILE & KYC VERIFICATION
+        // =========================================================================
         function updateKycPlaceholder() {
             const type = document.getElementById('kyc-doc-type').value;
             document.getElementById('kyc-doc-number').placeholder = type === 'sa_id'
                 ? 'Enter 13-digit SA ID number'
-                : 'Enter Passport number (6-12 characters)';
+                : 'Enter Passport number';
+        }
+
+        function syncProfileUI() {
+            const p = appState.profile;
+            document.getElementById('kyc-fullname').value = p.fullName || '';
+            document.getElementById('kyc-phone').value = p.phone || '';
+            document.getElementById('kyc-doc-type').value = p.docType || 'sa_id';
+            document.getElementById('kyc-doc-number').value = p.docNumber || '';
+
+            const badge = document.getElementById('kyc-status-badge');
+            const banner = document.getElementById('customer-kyc-banner');
+            const dot = document.getElementById('nav-kyc-dot');
+
+            if (p.verified) {
+                badge.className = 'px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold';
+                badge.textContent = 'Verified';
+                banner.classList.add('hidden');
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            } else {
+                badge.className = 'px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-bold';
+                badge.textContent = 'Unverified';
+                banner.classList.remove('hidden');
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+            }
         }
 
         function saveKycProfile() {
@@ -1073,7 +1206,7 @@
             const docNumber = document.getElementById('kyc-doc-number').value.trim();
 
             if (!fullName || !phone || !docNumber) {
-                showToast('Please fill in your name, mobile number, and ID/Passport.', 'error');
+                showToast('Please fill in your Full Name, Mobile Number, and ID/Passport Number.', 'error');
                 return;
             }
             if (docType === 'sa_id' && !/^\d{13}$/.test(docNumber.replace(/\s+/g, ''))) {
@@ -1081,101 +1214,59 @@
                 return;
             }
 
-            state.kyc = { verified: true, fullName, phone, docType, docNumber };
-            saveState();
-            syncKycUI();
+            appState.profile = { verified: true, fullName, phone, docType, docNumber };
+            localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(appState.profile));
+            syncProfileUI();
             showToast('Profile verified! You can now post and accept errands.');
             navigateTo('marketplace');
         }
 
-        function syncKycUI() {
-            document.getElementById('kyc-fullname').value = state.kyc.fullName || '';
-            document.getElementById('kyc-phone').value = state.kyc.phone || '';
-            document.getElementById('kyc-doc-type').value = state.kyc.docType || 'sa_id';
-            document.getElementById('kyc-doc-number').value = state.kyc.docNumber || '';
-
-            const badge = document.getElementById('kyc-status-badge');
-            const dot = document.getElementById('nav-kyc-dot');
-            const banner = document.getElementById('customer-kyc-banner');
-
-            if (state.kyc.verified) {
-                badge.textContent = 'Verified ✓';
-                badge.className = 'px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                banner.classList.add('hidden');
-            } else {
-                badge.textContent = 'Unverified';
-                badge.className = 'px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-bold';
-                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-                banner.classList.remove('hidden');
-            }
-        }
-
-        // -------------------------------------------------------------
-        // 10. DISPUTES & SUPPORT TICKETS
-        // -------------------------------------------------------------
+        // =========================================================================
+        // SUPPORT & DISPUTES
+        // =========================================================================
         function openDisputeForActive() {
-            if (state.activeErrand) {
-                document.getElementById('dispute-ref').value = `${state.activeErrand.title} (${state.activeErrand.id})`;
+            if (appState.activeErrand) {
+                document.getElementById('dispute-ref').value = `${appState.activeErrand.title} (${appState.activeErrand.id})`;
             }
             navigateTo('disputes');
         }
 
-        function submitDisputeTicket() {
+        function submitDispute() {
             const ref = document.getElementById('dispute-ref').value.trim();
             const reason = document.getElementById('dispute-reason').value;
-            const details = document.getElementById('dispute-details').value.trim();
+            const notes = document.getElementById('dispute-notes').value.trim();
 
-            if (!ref || !details) {
-                showToast('Please enter the errand reference and what happened.', 'error');
+            if (!ref || !notes) {
+                showToast('Please provide an errand reference and issue details.', 'error');
                 return;
             }
 
-            state.disputes.unshift({
-                id: 'TCK-' + Date.now().toString().slice(-4),
+            appState.disputes.unshift({
+                id: 'TKT-' + Date.now().toString().slice(-5),
                 ref,
                 reason,
-                details,
-                status: 'Under Review',
-                date: new Date().toLocaleDateString()
+                notes,
+                status: 'Open — Under Review'
             });
-            saveState();
-            document.getElementById('dispute-details').value = '';
-            renderDisputes();
-            showToast('Support ticket submitted! Our team will review shortly.');
+            localStorage.setItem(STORAGE_KEYS.DISPUTES, JSON.stringify(appState.disputes));
+            document.getElementById('dispute-notes').value = '';
+            renderDisputesList();
+            showToast('Support ticket submitted.');
         }
 
-        function renderDisputes() {
+        function renderDisputesList() {
             const container = document.getElementById('disputes-list');
-            if (state.disputes.length === 0) {
-                container.innerHTML = '';
-                return;
-            }
-            container.innerHTML = state.disputes.map(t => `
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-slate-900 dark:text-white">${t.id} • ${t.ref}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[11px] font-bold">${t.status}</span>
+            container.innerHTML = appState.disputes.map(t => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-extrabold text-rose-600 dark:text-rose-400">${t.id} • ${t.reason}</span>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white">${t.ref}</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${t.notes}</p>
                     </div>
-                    <p class="text-xs font-semibold text-rose-600 dark:text-rose-400">${t.reason}</p>
-                    <p class="text-xs text-slate-600 dark:text-slate-300">${t.details}</p>
+                    <span class="px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-bold self-start sm:self-center">${t.status}</span>
                 </div>
             `).join('');
         }
-
-        // -------------------------------------------------------------
-        // 11. INITIALIZE ON PAGE LOAD
-        // -------------------------------------------------------------
-        window.addEventListener('DOMContentLoaded', () => {
-            if (localStorage.getItem('southrun_dark_mode') === '1') {
-                document.documentElement.classList.add('dark');
-                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-amber-400 text-sm';
-            }
-            loadState();
-            syncKycUI();
-            renderActiveErrand();
-            renderRunnerFeed();
-        });
     </script>
 </body>
 </html>
